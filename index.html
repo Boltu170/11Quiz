@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lecture 3 MCQ Practice Quiz</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+```
+    body {
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+        line-height: 1.6;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+        padding: 20px;
+    }
+
+    .container {
+        max-width: 800px;
+        margin: 0 auto;
+        background: white;
+        border-radius: 15px;
+        box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        overflow: hidden;
+    }
+
+    .header {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 30px;
+        text-align: center;
+    }
+
+    .header h1 {
+        font-size: 28px;
+        margin-bottom: 10px;
+    }
+
+    .header p {
+        opacity: 0.9;
+        font-size: 16px;
+    }
+
+    .progress-bar {
+        background: #f0f0f0;
+        height: 8px;
+        position: relative;
+    }
+
+    .progress-fill {
+        background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+        height: 100%;
+        width: 0%;
+        transition: width 0.3s ease;
+    }
+
+    .stats {
+        display: flex;
+        justify-content: space-around;
+        padding: 20px;
+        background: #f8f9fa;
+        border-bottom: 2px solid #e9ecef;
+    }
+
+    .stat {
+        text-align: center;
+    }
+
+    .stat-number {
+        font-size: 24px;
+        font-weight: bold;
+        color: #667eea;
+    }
+
+    .stat-label {
+        font-size: 14px;
+        color: #6c757d;
+        margin-top: 5px;
+    }
+
+    .quiz-content {
+        padding: 40px;
+    }
+
+    .question-container {
+        display: none;
+    }
+
+    .question-container.active {
+        display: block;
+    }
+
+    .question-number {
+        color: #667eea;
+        font-weight: bold;
+        font-size: 14px;
+        margin-bottom: 15px;
+    }
+
+    .question-text {
+        font-size: 20px;
+        font-weight: 600;
+        color: #2d3748;
+        margin-bottom: 25px;
+        line-height: 1.5;
+    }
+
+    .options {
+        margin-bottom: 25px;
+    }
+
+    .option {
+        background: #f8f9fa;
+        border: 2px solid #e9ecef;
+        border-radius: 10px;
+        padding: 15px 20px;
+        margin-bottom: 12px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        display: flex;
+        align-items: center;
+    }
+
+    .option:hover {
+        border-color: #667eea;
+        background: #f0f4ff;
+    }
+
+    .option input[type="radio"] {
+        margin-right: 15px;
+        width: 20px;
+        height: 20px;
+        cursor: pointer;
+    }
+
+    .option label {
+        cursor: pointer;
+        flex: 1;
+        font-size: 16px;
+    }
+
+    .option.selected {
+        border-color: #667eea;
+        background: #f0f4ff;
+    }
+
+    .option.correct {
+        border-color: #28a745;
+        background: #d4edda;
+    }
+
+    .option.incorrect {
+        border-color: #dc3545;
+        background: #f8d7da;
+    }
+
+    .answer-section {
+        display: none;
+        margin-top: 20px;
+        padding: 20px;
+        background: #fff3cd;
+        border-left: 4px solid #ffc107;
+        border-radius: 5px;
+    }
+
+    .answer-section.show {
+        display: block;
+    }
+
+    .answer-section.correct {
+        background: #d4edda;
+        border-left-color: #28a745;
+    }
+
+    .answer-section.incorrect {
+        background: #f8d7da;
+        border-left-color: #dc3545;
+    }
+
+    .answer-label {
+        font-weight: bold;
+        margin-bottom: 10px;
+        font-size: 16px;
+    }
+
+    .explanation {
+        color: #2d3748;
+        line-height: 1.6;
+        font-size: 15px;
+    }
+
+    .buttons {
+        display: flex;
+        gap: 15px;
+        margin-top: 30px;
+        flex-wrap: wrap;
+    }
+
+    button {
+        padding: 12px 25px;
+        border: none;
+        border-radius: 8px;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        flex: 1;
+        min-width: 120px;
+    }
+
+    .btn-primary {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+    }
+
+    .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+    }
+
+    .btn-secondary {
+        background: #6c757d;
+        color: white;
+    }
+
+    .btn-secondary:hover {
+        background: #5a6268;
+    }
+
+    .btn-success {
+        background: #28a745;
+        color: white;
+    }
+
+    .btn-success:hover {
+        background: #218838;
+    }
+
+    button:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+    }
+
+    button:disabled:hover {
+        transform: none;
+        box-shadow: none;
+    }
+
+    .results-container {
+        display: none;
+        text-align: center;
+        padding: 40px;
+    }
+
+    .results-container.show {
+        display: block;
+    }
+
+    .results-score {
+        font-size: 72px;
+        font-weight: bold;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        margin-bottom: 20px;
+    }
+
+    .results-message {
+        font-size: 24px;
+        color: #2d3748;
+        margin-bottom: 30px;
+    }
+
+    .results-details {
+        background: #f8f9fa;
+        padding: 20px;
+        border-radius: 10px;
+        margin-bottom: 30px;
+    }
+
+    .results-breakdown {
+        display: flex;
+        justify-content: space-around;
+        margin-top: 20px;
+    }
+
+    .breakdown-item {
+        text-align: center;
+    }
+
+    .breakdown-number {
+        font-size: 36px;
+        font-weight: bold;
+        margin-bottom: 5px;
+    }
+
+    .breakdown-number.correct {
+        color: #28a745;
+    }
+
+    .breakdown-number.incorrect {
+        color: #dc3545;
+    }
+
+    .breakdown-label {
+        color: #6c757d;
+        font-size: 14px;
+    }
+
+    @media (max-width: 600px) {
+        .quiz-content {
+            padding: 20px;
+        }
+
+        .question-text {
+            font-size: 18px;
+        }
+
+        .buttons {
+            flex-direction: column;
+        }
+
+        button {
+            width: 100%;
+        }
+
+        .stats {
+            flex-direction: column;
+            gap: 15px;
+        }
+    }
+</style>
+```
+
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📚 Lecture 3 Practice Quiz</h1>
+            <p>Resource-Based & Institutionalist Theories of the Firm</p>
+        </div>
+
+```
+    <div class="progress-bar">
+        <div class="progress-fill" id="progressFill"></div>
+    </div>
+
+    <div class="stats">
+        <div class="stat">
+            <div class="stat-number" id="currentQuestionNum">1</div>
+            <div class="stat-label">Question</div>
+        </div>
+        <div class="stat">
+            <div class="stat-number" id="totalQuestions">40</div>
+            <div class="stat-label">Total</div>
+        </div>
+        <div class="stat">
+            <div class="stat-number" id="scoreDisplay">0</div>
+            <div class="stat-label">Score</div>
+        </div>
+    </div>
+
+    <div class="quiz-content" id="quizContent">
+        <!-- Questions will be inserted here -->
+    </div>
+
+    <div class="results-container" id="resultsContainer">
+        <div class="results-score" id="finalScore"></div>
+        <div class="results-message" id="resultsMessage"></div>
+        <div class="results-details">
+            <div class="results-breakdown">
+                <div class="breakdown-item">
+                    <div class="breakdown-number correct" id="correctCount">0</div>
+                    <div class="breakdown-label">Correct</div>
+                </div>
+                <div class="breakdown-item">
+                    <div class="breakdown-number incorrect" id="incorrectCount">0</div>
+                    <div class="breakdown-label">Incorrect</div>
+                </div>
+            </div>
+        </div>
+        <div class="buttons">
+            <button class="btn-primary" onclick="reviewQuiz()">📝 Review Answers</button>
+            <button class="btn-success" onclick="restartQuiz()">🔄 Retry Quiz</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    const questions = [
+        {
+            question: "According to the neoclassical theory of the firm, what determines when a firm stops growing?",
+            options: [
+                "When marginal costs equal marginal revenues (MC=MR)",
+                "When the firm runs out of resources",
+                "When management becomes too difficult",
+                "When the market becomes saturated"
+            ],
+            correct: 0,
+            explanation: "The neoclassical theory states that a firm will keep increasing production as long as marginal costs are below marginal revenues. When MC=MR, the firm stops growing because producing additional units would cost more than the revenue they generate."
+        },
+        {
+            question: "What percentage of US firms in the Blinder et al. (1998) study had rising marginal costs?",
+            options: [
+                "89%",
+                "50%",
+                "11%",
+                "25%"
+            ],
+            correct: 2,
+            explanation: "Only 11% of the firms surveyed had rising marginal costs. The other 89% had decreasing or constant marginal costs, contradicting the basic assumption of neoclassical theory."
+        },
+        {
+            question: "According to transaction costs theory, what limits the size of firms?",
+            options: [
+                "Rising marginal costs of production",
+                "The balance between costs of using markets vs. costs of using planning",
+                "Limited access to finance",
+                "Government regulations"
+            ],
+            correct: 1,
+            explanation: "Transaction costs theory argues that firms grow to avoid transaction costs of using markets, but as they grow, the costs of using planning increase. The size is limited where these two costs are equal."
+        },
+        {
+            question: "What does the M-form organizational structure stand for?",
+            options: [
+                "Multidivisional form",
+                "Management form",
+                "Modern form",
+                "Market form"
+            ],
+            correct: 0,
+            explanation: "M-form stands for 'multidivisional form', where a firm is divided into semi-autonomous divisions, each typically responsible for a geographical area or types of products/services."
+        },
+        {
+            question: "What does the U-form organizational structure stand for?",
+            options: [
+                "Universal form",
+                "Unified form",
+                "Unitary form",
+                "Utilitarian form"
+            ],
+            correct: 2,
+            explanation: "U-form stands for 'unitary form', where operations are divided into functional divisions like production, sales, logistics, and marketing."
+        },
+        {
+            question: "When did American corporations start adopting the M-form structure?",
+            options: [
+                "1900s",
+                "1930s",
+                "1950s",
+                "1970s"
+            ],
+            correct: 1,
+            explanation: "The reading states that already in the 1930s, American corporations started adopting the M-form structure, followed by companies in other countries in later decades."
+        },
+        {
+            question: "According to the reading, what happens when a firm uses its unused resources?",
+            options: [
+                "All resources become fully utilized",
+                "Growth stops",
+                "New unused resources are created",
+                "Costs increase dramatically"
+            ],
+            correct: 2,
+            explanation: "According to Penrose's resource-based theory, every time an unused resource is utilized, new unused resources are created, providing perpetual opportunities for growth."
+        },
+        {
+            question: "What is the main assumption about marginal costs in neoclassical theory?",
+            options: [
+                "They are constant",
+                "They are decreasing",
+                "They are increasing",
+                "They fluctuate randomly"
+            ],
+            correct: 2,
+            explanation: "The neoclassical theory assumes marginal costs are increasing due to diminishing marginal returns, which is supposed to limit firm size."
+        },
+        {
+            question: "What causes diminishing marginal returns according to neoclassical theory?",
+            options: [
+                "Poor management decisions",
+                "In the short run, firms can only vary one factor of production while others remain constant",
+                "Market saturation",
+                "Increasing competition"
+            ],
+            correct: 1,
+            explanation: "Diminishing marginal returns occur because in the short run, firms can only vary one factor (like labor) while others (like capital and land) remain constant, causing crowding effects."
+        },
+        {
+            question: "Who wrote 'The Theory of the Growth of the Firm'?",
+            options: [
+                "John Kenneth Galbraith",
+                "Edith Penrose",
+                "Alan Blinder",
+                "Ronald Coase"
+            ],
+            correct: 1,
+            explanation: "Edith Penrose wrote 'The Theory of the Growth of the Firm', which became the basis for the resource-based theory of the firm."
+        },
+        {
+            question: "What sample did the Blinder et al. (1998) study represent?",
+            options: [
+                "Around 70% of the US economy",
+                "Around 50% of the US economy",
+                "Around 90% of the US economy",
+                "The entire US economy"
+            ],
+            correct: 0,
+            explanation: "The study's sample was representative of around 70% of the US economy, focusing on private, for-profit firms with some power over their prices."
+        },
+        {
+            question: "According to the reading, what is the primary issue with the short-run vs long-run distinction?",
+            options: [
+                "There is no clear-cut separation in reality; firms are constantly varying all factors",
+                "It's too complicated to understand",
+                "It only applies to large firms",
+                "It ignores transaction costs"
+            ],
+            correct: 0,
+            explanation: "The reading argues that in reality, there is no clear separation between short run and long run. Firms can decide to vary any factor at any time, so they may never actually experience diminishing marginal returns."
+        },
+        {
+            question: "What do transaction costs stem from according to the theory?",
+            options: [
+                "Government taxes and regulations",
+                "Rising marginal costs",
+                "The need to find relevant prices, sign contracts, and monitor them",
+                "Poor management practices"
+            ],
+            correct: 2,
+            explanation: "Transaction costs are the costs of using markets, including finding relevant prices, signing contracts, monitoring them, and other market-related activities."
+        },
+        {
+            question: "How do firms avoid transaction costs according to transaction costs theory?",
+            options: [
+                "By using planning instead of markets for internal operations",
+                "By using markets more efficiently",
+                "By merging with other firms",
+                "By reducing production"
+            ],
+            correct: 0,
+            explanation: "According to transaction costs theory, firms avoid transaction costs by using planning for their internal operations rather than relying on markets."
+        },
+        {
+            question: "What is one way that firms have overcome managerial problems as they grow?",
+            options: [
+                "By limiting their size",
+                "By avoiding new markets",
+                "By separating ownership and control, creating managerial hierarchies",
+                "By reducing the number of employees"
+            ],
+            correct: 2,
+            explanation: "Firms overcome managerial problems by separating ownership and control, delegating operations to hired managers, and creating managerial hierarchies with different levels of management."
+        },
+        {
+            question: "In the M-form structure, what does central management typically retain control over?",
+            options: [
+                "Overall strategic direction, entering new markets, and reorganizing divisions",
+                "Only day-to-day operations",
+                "Only financial matters",
+                "Only production decisions"
+            ],
+            correct: 0,
+            explanation: "In M-form, central management retains control over overall strategic direction, entering new markets, reorganizing or selling divisions, while divisions run fairly autonomously day-to-day."
+        },
+        {
+            question: "What role does technology play in managing large organizations according to the reading?",
+            options: [
+                "It makes management easier through better communication and information systems",
+                "It has no significant impact",
+                "It only helps small firms",
+                "It increases costs prohibitively"
+            ],
+            correct: 0,
+            explanation: "Technology makes managing large organizations easier through improved communications (telegraph, telephone, email), computerization of functions, sensors, and other innovations."
+        },
+        {
+            question: "According to Office for National Statistics data, how do large UK firms compare to smaller firms in management practices?",
+            options: [
+                "They have lower scores",
+                "They have the same scores",
+                "They have higher scores",
+                "The data is inconclusive"
+            ],
+            correct: 2,
+            explanation: "The ONS survey shows that large firms consistently have higher management practice scores than smaller firms, supporting the view that firms can improve management as they grow."
+        },
+        {
+            question: "According to Penrose, what is the task of central management in very large firms?",
+            options: [
+                "To comprehend and run the entire organization",
+                "To make all operational decisions",
+                "To intervene in a few crucial areas and set the 'tone' of the organization",
+                "To maximize short-term profits"
+            ],
+            correct: 2,
+            explanation: "Penrose argued that central management's task is not to run everything, but rather to intervene in crucial areas and set the organizational tone, enabled by decentralized administrative structures."
+        },
+        {
+            question: "Why is group decision-making necessary in modern firms according to Galbraith?",
+            options: [
+                "It reduces individual responsibility",
+                "Important decisions require knowledge possessed by more than one person",
+                "It's more democratic",
+                "It's legally required"
+            ],
+            correct: 1,
+            explanation: "Galbraith argued that modern decisions draw on information possessed by more than one person. One individual cannot have all the requisite knowledge for complex decisions about modern production."
+        },
+        {
+            question: "How does economic growth affect the constraint of limited markets for outputs?",
+            options: [
+                "It alleviates the constraint",
+                "It makes the constraint worse",
+                "It has no effect",
+                "It only affects small firms"
+            ],
+            correct: 0,
+            explanation: "Economic growth alleviates the constraint of limited markets for outputs. Even without overall growth, economies don't stagnate uniformly, and firms can take market share from competitors."
+        },
+        {
+            question: "What example does the reading give of a 2020s input shortage?",
+            options: [
+                "Oil shortage",
+                "Labor shortage",
+                "Microchip shortage",
+                "Raw material shortage"
+            ],
+            correct: 2,
+            explanation: "The reading mentions the early 2020s shortage of microchips that hit various industries hard, including disruptions from the Dutch government's attempt to take over Nexperia's operations."
+        },
+        {
+            question: "According to the reading, why do larger firms have better access to finance?",
+            options: [
+                "They have bigger revenue, can self-finance, and are considered less risky",
+                "They have government backing",
+                "They pay higher interest rates",
+                "They don't need external finance"
+            ],
+            correct: 0,
+            explanation: "Larger firms have bigger revenue for self-financing, are considered less risky (enabling cheaper finance), and have more resources to mitigate risks through diversification."
+        },
+        {
+            question: "How does Penrose define a firm?",
+            options: [
+                "As a profit-maximizing entity",
+                "As a collection of contracts",
+                "As a bundle of resources",
+                "As a market participant"
+            ],
+            correct: 2,
+            explanation: "Penrose saw the firm as a bundle of resources, with resources understood very broadly to include cash, equipment, processes, labor, materials, stocks, reputation, and more."
+        },
+        {
+            question: "Is there typically a situation where all resources in a firm are fully utilized?",
+            options: [
+                "Yes, this is the normal state",
+                "No, there is virtually never such a situation",
+                "Yes, but only in large firms",
+                "Only during economic booms"
+            ],
+            correct: 1,
+            explanation: "According to Penrose, there is virtually never a situation where all resources are fully utilized. There is always spare capacity or underutilized resources in a firm."
+        },
+        {
+            question: "What example does the reading give of converting waste into a resource?",
+            options: [
+                "A furniture factory selling wood chippings to a plywood factory",
+                "Recycling plastic bottles",
+                "Composting food waste",
+                "Reusing packaging materials"
+            ],
+            correct: 0,
+            explanation: "The reading gives the example of a furniture factory gathering wood chippings (waste) and selling them to a plywood factory, effectively converting waste into cash (a resource)."
+        },
+        {
+            question: "What may be limited according to Penrose, even if firm size isn't?",
+            options: [
+                "The number of firms",
+                "The rate of growth",
+                "The types of products",
+                "The number of employees"
+            ],
+            correct: 1,
+            explanation: "While there are no hard limits to size, the rate of growth may be limited because managers have limited capacity to manage growth, integrate operations, and set up new structures."
+        },
+        {
+            question: "What is one way firms can overcome the limitation on their rate of growth?",
+            options: [
+                "By reducing operations",
+                "Through mergers and acquisitions (M&As)",
+                "By hiring more workers",
+                "By focusing on one product"
+            ],
+            correct: 1,
+            explanation: "Mergers and acquisitions allow firms to buy established businesses with existing managerial structures and resources, thus overcoming limitations on organic growth rates."
+        },
+        {
+            question: "What type of growth involves a firm expanding its own existing operations?",
+            options: [
+                "External growth",
+                "Acquisition growth",
+                "Organic growth",
+                "Merger growth"
+            ],
+            correct: 2,
+            explanation: "Organic growth is when a firm grows its own existing operations or sets up new operations itself, as opposed to buying existing businesses through M&As."
+        },
+        {
+            question: "According to the reading's conclusion, what will a capitalist economy naturally lead to?",
+            options: [
+                "All firms being the same size",
+                "Some firms growing to immense sizes",
+                "The elimination of small firms",
+                "Perfect competition"
+            ],
+            correct: 1,
+            explanation: "The reading concludes that a capitalist economy will naturally lead to some firms growing to immense sizes, as there are always firms that wish to grow and can overcome challenges."
+        },
+        {
+            question: "What are the four external constraints to firm size discussed in the reading?",
+            options: [
+                "Limited output markets, limited input markets, limited finance, increased risk",
+                "Taxes, regulations, competition, technology",
+                "Management, labor, capital, land",
+                "Production, distribution, marketing, sales"
+            ],
+            correct: 0,
+            explanation: "The reading discusses four external constraints: limited markets for outputs, limited markets for inputs, limited access to finance, and increased risk from diverse activities."
+        },
+        {
+            question: "What determines firm size according to transaction costs theory?",
+            options: [
+                "The amount of capital available",
+                "The relationship between costs of using markets and costs of using planning",
+                "Government regulations",
+                "The number of competitors"
+            ],
+            correct: 1,
+            explanation: "Transaction costs theory states that firm size is determined by the balance between transaction costs (costs of using markets) and the costs of using internal planning."
+        },
+        {
+            question: "In a typical U-form organization, who forms the central management team?",
+            options: [
+                "The directors of each operational division",
+                "External consultants",
+                "Only the CEO",
+                "Board members only"
+            ],
+            correct: 0,
+            explanation: "In U-form, the directors of each operational division (production, sales, logistics, marketing, etc.) together form the central management team that runs the entire firm."
+        },
+        {
+            question: "What happens to divisions in an M-form structure?",
+            options: [
+                "They operate completely independently",
+                "They compete against each other",
+                "They are semi-autonomous but still part of the firm with central management retaining ultimate control",
+                "They share all resources equally"
+            ],
+            correct: 2,
+            explanation: "M-form divisions are semi-autonomous and can run fairly independently day-to-day, but they remain part of the entire firm with central management retaining ultimate strategic control."
+        },
+        {
+            question: "What does central management in M-form typically include that benefits multiple divisions?",
+            options: [
+                "Local marketing teams",
+                "Individual production facilities",
+                "Research & Development (R&D), common branding, and some legal functions",
+                "Separate accounting for each division"
+            ],
+            correct: 2,
+            explanation: "Central offices in M-form often include R&D (beneficial to multiple divisions), common branding, and legal functions that make sense to share across divisions."
+        },
+        {
+            question: "According to the reading, are the theories (neoclassical and transaction costs) simply wrong?",
+            options: [
+                "Yes, they are completely wrong",
+                "They identify real challenges, but these challenges can be overcome rather than being hard limits",
+                "No, they are completely correct",
+                "The reading doesn't address this question"
+            ],
+            correct: 1,
+            explanation: "The reading argues that while the theories identify real challenges (rising costs, management difficulty), these are not hard limits because they can be overcome through various means."
+        },
+        {
+            question: "What percentage of the Blinder et al. sample had constant or decreasing marginal costs?",
+            options: [
+                "11%",
+                "50%",
+                "70%",
+                "89%"
+            ],
+            correct: 3,
+            explanation: "89% of firms in the sample had constant or decreasing marginal costs (shown in panels a, b, c, and d of Figure 1), while only 11% had rising marginal costs."
+        },
+        {
+            question: "What was the primary research interest of Blinder et al. (1998)?",
+            options: [
+                "Why some prices are 'sticky' (don't change easily)",
+                "Firm growth strategies",
+                "Optimal firm size",
+                "International trade patterns"
+            ],
+            correct: 0,
+            explanation: "Blinder et al. were primarily interested in researching price stickiness - why some prices don't change easily - and tested various theories including marginal cost behavior."
+        },
+        {
+            question: "What is the reading's overall conclusion about limits to firm growth?",
+            options: [
+                "There are strict limits that cannot be overcome",
+                "Only small firms face limits",
+                "There are no hard constraints, only challenges that can be overcome",
+                "Only external limits exist"
+            ],
+            correct: 2,
+            explanation: "The reading concludes there are no hard constraints on firm growth, either internal or external - only challenges to overcome. Firms that want to grow and can overcome challenges will continue to grow."
+        },
+        {
+            question: "According to the reading, which firms were surveyed in the Blinder et al. study?",
+            options: [
+                "All US firms",
+                "Only manufacturing firms",
+                "Private, for-profit US firms with some power over their prices",
+                "Only multinational corporations"
+            ],
+            correct: 2,
+            explanation: "The study surveyed private, for-profit US firms that had some power over their prices (not pure price-takers), as firms without price power couldn't demonstrate price stickiness."
+        }
+    ];
+
+    let currentQuestion = 0;
+    let score = 0;
+    let userAnswers = [];
+    let quizCompleted = false;
+
+    function initQuiz() {
+        renderQuestion();
+        updateStats();
+    }
+
+    function renderQuestion() {
+        const quizContent = document.getElementById('quizContent');
+        quizContent.innerHTML = '';
+
+        const q = questions[currentQuestion];
+        
+        const questionDiv = document.createElement('div');
+        questionDiv.className = 'question-container active';
+        
+        questionDiv.innerHTML = `
+            <div class="question-number">Question ${currentQuestion + 1} of ${questions.length}</div>
+            <div class="question-text">${q.question}</div>
+            <div class="options" id="options-${currentQuestion}">
+                ${q.options.map((option, index) => `
+                    <div class="option" onclick="selectOption(${index})">
+                        <input type="radio" name="q${currentQuestion}" id="q${currentQuestion}_${index}" value="${index}">
+                        <label for="q${currentQuestion}_${index}">${option}</label>
+                    </div>
+                `).join('')}
+            </div>
+            <div class="answer-section" id="answer-${currentQuestion}">
+                <div class="answer-label"></div>
+                <div class="explanation">${q.explanation}</div>
+            </div>
+            <div class="buttons">
+                ${currentQuestion > 0 ? '<button class="btn-secondary" onclick="previousQuestion()">← Previous</button>' : ''}
+                <button class="btn-primary" id="showAnswerBtn" onclick="showAnswer()" disabled>Show Answer</button>
+                ${currentQuestion < questions.length - 1 ? 
+                    '<button class="btn-primary" id="nextBtn" onclick="nextQuestion()" disabled>Next →</button>' : 
+                    '<button class="btn-success" id="finishBtn" onclick="finishQuiz()" disabled>Finish Quiz</button>'}
+            </div>
+        `;
+        
+        quizContent.appendChild(questionDiv);
+
+        // If this question was already answered, show the previous selection
+        if (userAnswers[currentQuestion] !== undefined) {
+            selectOption(userAnswers[currentQuestion], true);
+            showAnswer();
+        }
+    }
+
+    function selectOption(index, skipSave = false) {
+        // Remove previous selections
+        const options = document.querySelectorAll(`#options-${currentQuestion} .option`);
+        options.forEach(opt => opt.classList.remove('selected'));
+        
+        // Add selection to clicked option
+        options[index].classList.add('selected');
+        document.getElementById(`q${currentQuestion}_${index}`).checked = true;
+        
+        // Enable show answer button
+        document.getElementById('showAnswerBtn').disabled = false;
+        
+        // Save answer
+        if (!skipSave) {
+            userAnswers[currentQuestion] = index;
+        }
+    }
+
+    function showAnswer() {
+        const q = questions[currentQuestion];
+        const answerSection = document.getElementById(`answer-${currentQuestion}`);
+        const options = document.querySelectorAll(`#options-${currentQuestion} .option`);
+        const selectedAnswer = userAnswers[currentQuestion];
+        
+        // Highlight correct and incorrect answers
+        options.forEach((opt, index) => {
+            if (index === q.correct) {
+                opt.classList.add('correct');
+            } else if (index === selectedAnswer) {
+                opt.classList.add('incorrect');
+            }
+        });
+        
+        // Show answer section with appropriate styling
+        if (selectedAnswer === q.correct) {
+            answerSection.classList.add('show', 'correct');
+            answerSection.querySelector('.answer-label').textContent = '✓ Correct!';
+            if (userAnswers.filter((a, i) => i === currentQuestion && a === questions[i].correct).length === 1) {
+                // Only increment score if this is the first time answering correctly
+                const wasCorrect = userAnswers.slice(0, currentQuestion).filter((a, i) => a === questions[i].correct).length;
+                const newCorrect = userAnswers.slice(0, currentQuestion + 1).filter((a, i) => a === questions[i].correct).length;
+                if (newCorrect > wasCorrect) {
+                    score++;
+                }
+            }
+        } else {
+            answerSection.classList.add('show', 'incorrect');
+            answerSection.querySelector('.answer-label').textContent = '✗ Incorrect - The correct answer is: ' + q.options[q.correct];
+        }
+        
+        // Disable show answer button and enable next/finish button
+        document.getElementById('showAnswerBtn').disabled = true;
+        const nextBtn = document.getElementById('nextBtn');
+        const finishBtn = document.getElementById('finishBtn');
+        if (nextBtn) nextBtn.disabled = false;
+        if (finishBtn) finishBtn.disabled = false;
+        
+        updateStats();
+    }
+
+    function nextQuestion() {
+        if (currentQuestion < questions.length - 1) {
+            currentQuestion++;
+            renderQuestion();
+            updateStats();
+        }
+    }
+
+    function previousQuestion() {
+        if (currentQuestion > 0) {
+            currentQuestion--;
+            renderQuestion();
+            updateStats();
+        }
+    }
+
+    function updateStats() {
+        document.getElementById('currentQuestionNum').textContent = currentQuestion + 1;
+        document.getElementById('scoreDisplay').textContent = score;
+        
+        const progress = ((currentQuestion + 1) / questions.length) * 100;
+        document.getElementById('progressFill').style.width = progress + '%';
+    }
+
+    function finishQuiz() {
+        quizCompleted = true;
+        const percentage = Math.round((score / questions.length) * 100);
+        
+        document.getElementById('quizContent').style.display = 'none';
+        document.getElementById('resultsContainer').classList.add('show');
+        document.getElementById('finalScore').textContent = percentage + '%';
+        document.getElementById('correctCount').textContent = score;
+        document.getElementById('incorrectCount').textContent = questions.length - score;
+        
+        let message = '';
+        if (percentage >= 90) {
+            message = '🎉 Outstanding! You really know this material!';
+        } else if (percentage >= 75) {
+            message = '👏 Great job! You have a solid understanding!';
+        } else if (percentage >= 60) {
+            message = '👍 Good effort! Review the explanations to improve.';
+        } else if (percentage >= 50) {
+            message = '📚 Keep studying! Review the reading material.';
+        } else {
+            message = '💪 Don\'t give up! Go through the reading again and retry.';
+        }
+        
+        document.getElementById('resultsMessage').textContent = message;
+    }
+
+    function reviewQuiz() {
+        currentQuestion = 0;
+        document.getElementById('quizContent').style.display = 'block';
+        document.getElementById('resultsContainer').classList.remove('show');
+        renderQuestion();
+    }
+
+    function restartQuiz() {
+        currentQuestion = 0;
+        score = 0;
+        userAnswers = [];
+        quizCompleted = false;
+        
+        document.getElementById('quizContent').style.display = 'block';
+        document.getElementById('resultsContainer').classList.remove('show');
+        
+        renderQuestion();
+        updateStats();
+    }
+
+    // Initialize quiz on page load
+    window.onload = initQuiz;
+</script>
+```
+
+</body>
+</html>
